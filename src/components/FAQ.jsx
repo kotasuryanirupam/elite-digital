@@ -52,10 +52,10 @@ export default function FAQ() {
             return (
               <motion.div 
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.96, y: 20 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true, margin: '-5% 0px' }}
-                transition={{ duration: 0.5, delay: idx * 0.05 }}
+                transition={{ duration: 0.5, delay: idx * 0.05, type: 'spring', damping: 20 }}
                 className="faq-card glass-card rounded-xl overflow-hidden transition-all duration-300"
               >
                 <button 

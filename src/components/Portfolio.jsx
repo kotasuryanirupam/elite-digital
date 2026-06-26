@@ -43,10 +43,10 @@ export default function Portfolio() {
           
           {/* Card 1 */}
           <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, scale: 0.95, y: 40 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true, margin: '-10% 0px' }}
-            transition={{ duration: 0.8, type: 'spring', damping: 25 }}
+            transition={{ duration: 0.8, type: 'spring', damping: 20 }}
             className="md:col-span-8"
           >
             <Tilt className="group relative rounded-xl overflow-hidden glass-card h-[450px]">
@@ -70,10 +70,10 @@ export default function Portfolio() {
           
           {/* Card 2 */}
           <motion.div 
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, scale: 0.95, y: 40 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true, margin: '-10% 0px' }}
-            transition={{ duration: 0.8, type: 'spring', damping: 25 }}
+            transition={{ duration: 0.8, type: 'spring', damping: 20 }}
             className="md:col-span-4"
           >
             <Tilt className="group relative rounded-xl overflow-hidden glass-card h-[450px]">
@@ -97,10 +97,10 @@ export default function Portfolio() {
           
           {/* Card 3 */}
           <motion.div 
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: 0.96, y: 40 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true, margin: '-10% 0px' }}
-            transition={{ duration: 0.8, type: 'spring', damping: 25 }}
+            transition={{ duration: 0.8, type: 'spring', damping: 20 }}
             className="md:col-span-12"
           >
             <Tilt className="group relative rounded-xl overflow-hidden glass-card h-[450px]">

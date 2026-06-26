@@ -31,7 +31,13 @@ export default function Contact() {
   return (
     <section className="relative py-section-padding-y px-8" id="contact">
       <div className="max-w-container-max mx-auto">
-        <div className="glass-card rounded-xl p-12 md:p-20 flex flex-col md:flex-row gap-16 relative overflow-hidden">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95, y: 40 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, margin: '-10% 0px' }}
+          transition={{ duration: 0.8, type: 'spring', damping: 20 }}
+          className="glass-card rounded-xl p-12 md:p-20 flex flex-col md:flex-row gap-16 relative overflow-hidden"
+        >
           {/* Ambient Glow */}
           <div className="absolute -right-20 -top-20 w-80 h-80 bg-primary/10 blur-[100px] rounded-full pointer-events-none"></div>
           
@@ -176,7 +182,7 @@ export default function Contact() {
               </div>
             </form>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

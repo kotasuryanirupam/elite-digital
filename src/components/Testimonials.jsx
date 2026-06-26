@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion as motionFramer } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 
 export default function Testimonials() {
@@ -13,11 +13,12 @@ export default function Testimonials() {
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 40 },
+    hidden: { opacity: 0, scale: 0.94, y: 40 },
     visible: {
       opacity: 1,
+      scale: 1,
       y: 0,
-      transition: { type: 'spring', damping: 25, stiffness: 80 },
+      transition: { type: 'spring', damping: 20, stiffness: 80 },
     },
   };
 
@@ -26,7 +27,7 @@ export default function Testimonials() {
       <div className="max-w-container-max mx-auto">
         
         {/* Header */}
-        <motionFramer 
+        <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-10% 0px' }}
@@ -36,10 +37,10 @@ export default function Testimonials() {
           <span className="font-mono text-xs text-primary mb-3">// CLIENT TESTIMONIALS</span>
           <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">What Visionaries Say</h2>
           <div className="h-[1px] w-20 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
-        </motionFramer>
+        </motion.div>
         
         {/* Testimonials Grid */}
-        <motionFramer.div 
+        <motion.div 
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -47,14 +48,19 @@ export default function Testimonials() {
           className="grid grid-cols-1 md:grid-cols-2 gap-12"
         >
           {/* Testimonial 1 */}
-          <motionFramer.div 
+          <motion.div 
             variants={cardVariants}
-            className="testimonial-card glass-card p-12 rounded-xl text-left relative flex flex-col justify-between h-full"
+            className="testimonial-card glass-card p-12 rounded-xl text-left relative flex flex-col justify-between h-full group"
           >
-            <Quote className="text-primary/10 w-24 h-24 absolute top-6 right-8 pointer-events-none select-none" />
-            <p className="font-outfit text-lg md:text-xl italic mb-10 text-on-surface leading-relaxed relative z-10">
-              "Elite Digital didn't just market our product; they re-engineered our entire brand narrative. Our ROI increased by 300% within the first two quarters."
-            </p>
+            <div>
+              {/* Elegant Quote Container to avoid any text overlap */}
+              <div className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-8 transition-colors duration-500 group-hover:bg-primary group-hover:text-black">
+                <Quote className="w-5 h-5" />
+              </div>
+              <p className="font-outfit text-lg md:text-xl italic mb-10 text-on-surface leading-relaxed relative z-10">
+                "Elite Digital didn't just market our product; they re-engineered our entire brand narrative. Our ROI increased by 300% within the first two quarters."
+              </p>
+            </div>
             <div className="flex items-center gap-5">
               <div className="w-14 h-14 rounded-full overflow-hidden bg-surface-variant border-2 border-primary/20">
                 <img 
@@ -68,17 +74,22 @@ export default function Testimonials() {
                 <p className="font-mono text-[9px] text-primary tracking-widest uppercase">CEO, AERONAUTICS GLOBAL</p>
               </div>
             </div>
-          </motionFramer.div>
+          </motion.div>
           
           {/* Testimonial 2 */}
-          <motionFramer.div 
+          <motion.div 
             variants={cardVariants}
-            className="testimonial-card glass-card p-12 rounded-xl text-left relative flex flex-col justify-between h-full"
+            className="testimonial-card glass-card p-12 rounded-xl text-left relative flex flex-col justify-between h-full group"
           >
-            <Quote className="text-primary/10 w-24 h-24 absolute top-6 right-8 pointer-events-none select-none" />
-            <p className="font-outfit text-lg md:text-xl italic mb-10 text-on-surface leading-relaxed relative z-10">
-              "The level of technical precision and aesthetic craftsmanship is unparalleled. They are truly the elite of the digital world."
-            </p>
+            <div>
+              {/* Elegant Quote Container to avoid any text overlap */}
+              <div className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-8 transition-colors duration-500 group-hover:bg-primary group-hover:text-black">
+                <Quote className="w-5 h-5" />
+              </div>
+              <p className="font-outfit text-lg md:text-xl italic mb-10 text-on-surface leading-relaxed relative z-10">
+                "The level of technical precision and aesthetic craftsmanship is unparalleled. They are truly the elite of the digital world."
+              </p>
+            </div>
             <div className="flex items-center gap-5">
               <div className="w-14 h-14 rounded-full overflow-hidden bg-surface-variant border-2 border-primary/20">
                 <img 
@@ -92,8 +103,8 @@ export default function Testimonials() {
                 <p className="font-mono text-[9px] text-primary tracking-widest uppercase">FOUNDER, NEOSYSTEMS</p>
               </div>
             </div>
-          </motionFramer.div>
-        </motionFramer.div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

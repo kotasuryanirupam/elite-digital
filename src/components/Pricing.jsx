@@ -56,11 +56,12 @@ export default function Pricing() {
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 60 },
+    hidden: { opacity: 0, scale: 0.94, y: 50 },
     visible: {
       opacity: 1,
+      scale: 1,
       y: 0,
-      transition: { type: 'spring', damping: 25, stiffness: 80 },
+      transition: { type: 'spring', damping: 20, stiffness: 80 },
     },
   };
 
